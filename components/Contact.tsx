@@ -1,12 +1,14 @@
 'use client';
 
 import Script from 'next/script';
+import Image from 'next/image';
 import { useState, useRef, useEffect } from 'react';
 import { SITE } from '@/lib/site';
 import Block from './Block';
 import LocalTime from './LocalTime';
 import ResumeLink from './ResumeLink';
 import FoldSend from './reactbits/FoldSend';
+import TiltedCard from './reactbits/TiltedCard';
 import WarmTooltip from './reactbits/WarmTooltip';
 import { ArrowUpRightIcon, CheckIcon, CopyIcon, DownloadIcon } from './Icons';
 
@@ -138,6 +140,28 @@ export default function Contact({ formEnabled }: { formEnabled: boolean }) {
             <li><a href={SITE.github} target="_blank" rel="noopener noreferrer" className="text-link">GitHub <ArrowUpRightIcon /></a></li>
             <li><ResumeLink location="contact" className="text-link">Resume <DownloadIcon /></ResumeLink></li>
           </ul>
+          <div className="contact-photo">
+            <TiltedCard
+              containerWidth="100%"
+              containerHeight="100%"
+              imageWidth="100%"
+              imageHeight="100%"
+              rotateAmplitude={3}
+              scaleOnHover={1.015}
+              glare={0.08}
+              glareColor="#fffefa"
+              shadow={0.28}
+              parallax={0}
+              radius="0.75rem"
+              showTooltip={false}
+              intro={false}
+              className="portrait-tilt"
+            >
+              <div className="portrait-frame">
+                <Image src="/portrait/campus.jpg" alt="Yash Pandit" width={600} height={700} unoptimized />
+              </div>
+            </TiltedCard>
+          </div>
         </div>
         {!formEnabled ? (
           <div>

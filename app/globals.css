@@ -139,13 +139,16 @@ a:hover > .icon-w { transform: translateX(-3px); }
   width: min(77%, 23rem); aspect-ratio: 6 / 7; justify-self: center;
   transform: rotate(2.5deg);
 }
-.portrait .portrait-tilt { width: 100%; height: 100%; }
-.portrait .tilted-card__body { border-radius: .8rem; box-shadow: 0 1px 2px #273c2617, 0 10px 28px -8px #193c3026; }
+.portrait .portrait-tilt, .contact-photo .portrait-tilt { width: 100%; height: 100%; }
+.portrait .tilted-card__body, .contact-photo .tilted-card__body { border-radius: .8rem; box-shadow: 0 1px 2px #273c2617, 0 10px 28px -8px #193c3026; }
 .portrait-frame {
   width: 100%; height: 100%; padding: clamp(.4rem, .72vw, .65rem);
   background: white; border-radius: .8rem;
 }
 .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 65%; border-radius: .35rem; }
+.contact-photo .portrait-frame { padding: .38rem; border-radius: .75rem; }
+.contact-photo .portrait-frame img { object-position: center 35%; }
+.contact-photo .tilted-card__body { border-radius: .75rem; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-copy, .portrait { animation: rise .55s var(--ease) both; }
   .portrait { animation-delay: .08s; }
@@ -342,6 +345,7 @@ a:hover > .icon-w { transform: translateX(-3px); }
 .form-footer .form-send { font-weight: 550; letter-spacing: -.015em; }
 .contact-list, .form-footer, .footer, .footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.5rem; }
 .contact-list { font-size: .95rem; color: var(--text-2); margin-top: .75rem; }
+.contact-photo { width: min(100%, 11.75rem); aspect-ratio: 6 / 7; margin-top: 1.6rem; transform: rotate(-2deg); }
 .contact-list a, .footer a { min-height: 2.75rem; }
 .form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
 .form-footer, .field-message, .verification { grid-column: 1/-1; }
@@ -368,6 +372,7 @@ a:hover > .icon-w { transform: translateX(-3px); }
   .contact-intro { max-width: 36ch; }
   .contact-email { margin-top: .5rem; }
   .contact-list { margin-top: .3rem; }
+  .contact-photo { width: min(44vw, 9.75rem); margin-top: 1.25rem; }
 }
 @media (max-width: 620px) {
   .entry { grid-template-columns: minmax(0,1fr) auto; row-gap: .55rem; }
