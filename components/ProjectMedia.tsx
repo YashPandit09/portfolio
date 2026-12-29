@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import FlipCard from './reactbits/FlipCard';
 import WarmTooltip from './reactbits/WarmTooltip';
+import { useEasterEggs } from './EasterEggs';
 
 // Both faces are rendered on the server. Switch views with touch, pointer or keyboard.
 export default function ProjectMedia({ slug, title, cover, diagram, badge }: {
@@ -13,8 +14,14 @@ export default function ProjectMedia({ slug, title, cover, diagram, badge }: {
   diagram?: React.ReactNode;
   badge: React.ReactNode;
 }) {
+  const { unlock } = useEasterEggs();
   const [showDiagram, setShowDiagram] = useState(false);
   const label = showDiagram ? 'Show project cover' : 'Show system diagram';
+  const toggleDiagram = () => {
+    const next = !showDiagram;
+    setShowDiagram(next);
+    if (next) unlock('diagram-inspector');
+  };
   const frontFace = (
     <>
       {badge}
@@ -54,7 +61,7 @@ export default function ProjectMedia({ slug, title, cover, diagram, badge }: {
             <button
               type="button"
               className="media-toggle"
-              onClick={() => setShowDiagram(!showDiagram)}
+              onClick={toggleDiagram}
               aria-label={label + ' for ' + title}
               aria-pressed={showDiagram}
             >
