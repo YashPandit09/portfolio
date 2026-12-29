@@ -13,6 +13,7 @@ import { ArrowUpRightIcon, DownloadIcon } from '@/components/Icons';
 import ResumeLink from '@/components/ResumeLink';
 import { GarageEggButton } from '@/components/EasterEggs';
 import { canSendMail } from '@/lib/contact-config';
+import SideSwitch from '@/components/SideSwitch';
 
 export default function Home() {
   return (
@@ -46,6 +47,7 @@ export default function Home() {
           <EntryList items={achievements} />
         </Block>
         <Contact formEnabled={canSendMail()} />
+        <SideSwitch />
       </main>
       <Footer />
     </>

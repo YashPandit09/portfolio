@@ -1,0 +1,35 @@
+.bottom { display: flex; justify-content: center; padding: 0 1rem 3.25rem; }
+.entry, .back, .contact { display: inline-flex; align-items: center; gap: .72rem; font-weight: 500; min-height: 44px; }
+.entry, .contact { padding: .8rem 1.5rem; border-radius: 100px; transition: transform .25s, background .25s; }
+.entry { color: #fff2d7; background: #10243e; }
+.entry svg, .entry span { color: #ffc477; }
+.entry:hover { background: #203c5f; }
+.contact { background: #ffc077; color: #101c2d; }
+.contact:hover, .entry:hover { transform: translateY(-2px); }
+.back { font-size: .9rem; }
+.back:hover { color: #ffc577; }
+.entry span, .contact span, .back span { font-size: 1.3rem; line-height: 1; }
+.sky {
+  position: fixed; inset: 0; z-index: 1000; overflow: hidden;
+  background: linear-gradient(#101b38 0%,#243961 17%,#da6951 44%,#ffb460 58%,#ffdeae 70%,#faf9f5 85%);
+  background-size: 100% 400%; animation: set 1.43s ease-in-out both, appear .23s both;
+}
+.sky::before, .sky::after, .sky i { content: ''; position: absolute; }
+.sky::before { inset: 0; background: url('/person/stars.svg') center / 660px; animation: stars 1.43s both; }
+.sky::after {
+  width: 16vmin; aspect-ratio: 1; left: 50%; border-radius: 50%; background: #fff3c4;
+  box-shadow: 0 0 10vmin 5vmin #ffcf777a; animation: sun 1.43s ease-in-out both;
+}
+.sky i { z-index: 1; bottom: 0; width: 100%; height: 24%; background: #091831;
+  clip-path: polygon(0 0,18% 30%,28% 15%,52% 60%,78% 20%,87% 36%,100% 4%,100% 100%,0 100%);
+  animation: hills 1.43s both; }
+.sunrise { animation-direction: reverse, normal; } .sunrise::before, .sunrise::after, .sunrise i { animation-direction: reverse; }
+.sky.arriving { animation: arrive .57s ease-out both; background-position: top; }
+.sky.sunrise.arriving { background-position: bottom; }
+@keyframes appear { from { opacity: 0; } } @keyframes set { from { background-position: bottom; } to { background-position: top; } }
+@keyframes sun { from { top: 10%; transform: translate(-50%,-50%); } to { top: 119%; transform: translate(-50%,-50%); } }
+@keyframes stars { 0%, 55% { opacity: 0; } to { opacity: 1; } }
+@keyframes hills { 0%, 18% { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes arrive { to { opacity: 0; } }
+@media (max-width: 600px) { .back { font-size: .78rem; gap: .35rem; } }
+@media (prefers-reduced-motion: reduce) { .sky { display: none; } }

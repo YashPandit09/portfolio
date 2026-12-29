@@ -8,6 +8,7 @@ import ConsoleHello from '@/components/ConsoleHello';
 import MotionProvider from '@/components/MotionProvider';
 import { EasterEggProvider } from '@/components/EasterEggs';
 import Noise from '@/components/reactbits/Noise';
+import EngineerSchema from '@/components/EngineerSchema';
 
 const serif = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-newsreader' });
 const sans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' });
@@ -38,23 +39,10 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: SITE.name,
-    url: SITE_URL,
-    jobTitle: 'AI Engineer & Full-Stack Developer',
-    affiliation: { '@type': 'CollegeOrUniversity', name: 'Universal AI University' },
-    sameAs: [SITE.github, SITE.linkedin],
-  };
-
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <EngineerSchema url={SITE_URL} />
       </head>
       <body>
         <MotionProvider>
