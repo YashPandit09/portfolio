@@ -1,6 +1,5 @@
 import { skillGroups } from '@/data/skills';
 import Block from './Block';
-import { GymEggButton } from './EasterEggs';
 
 // The headings and tools are readable without hovering, filtering or opening a menu.
 const icons = {
@@ -14,7 +13,7 @@ const icons = {
 
 export default function Skills() {
   return (
-    <Block id="skills" title="Skills" aside={<GymEggButton />}>
+    <Block id="skills" title="Skills">
       <ul className="skill-groups">
         {skillGroups.map(({ title, icon, skills }) => (
           <li key={title}>

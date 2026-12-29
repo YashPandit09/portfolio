@@ -1,6 +1,4 @@
-/* The root site keeps its own theme, navigation and separate Easter egg tracker. */
 :global(body):has(.night) { background: #081527; }
-:global(body):has(.night) :global(.egg-dock) { display: none; }
 .night {
   --ink: #081527; --cream: #fff1d7; --amber: #ffbc70; --soft: #c9d2de;
   --width: min(82%, 76rem);
