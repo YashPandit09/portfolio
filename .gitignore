@@ -37,6 +37,11 @@ yarn-error.log*
 # vercel
 .vercel
 
+# Amplify build output, local settings and secrets
+/.amplify/
+/amplify.local.json
+/.secrets/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

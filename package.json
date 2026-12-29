@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "portrait": "node scripts/portrait.cjs"
+    "portrait": "node scripts/portrait.cjs",
+    "build:amplify": "adapter-nextjs build"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -16,6 +17,7 @@
     "react-dom": "19.2.9"
   },
   "devDependencies": {
+    "@aws-amplifygen3/adapter-nextjs": "1.1.1",
     "@types/node": "^26.0.0",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",

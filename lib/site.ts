@@ -1,7 +1,8 @@
-// Single source of truth for the site's public URL and identity.
-// Domain not finalized yet — change SITE_URL in one place once decided
-// (yashpandit.dev vs yashpandit.in). Everything else reads from here.
-export const SITE_URL = 'https://yashpandit.dev';
+// Use the deployed origin for canonical links, sitemaps and sharing images.
+// A custom domain can override Amplify's assigned URL at build time.
+export const SITE_URL = new URL(
+  process.env.SITE_URL || process.env.AMPLIFY_APP_URL || 'https://yashpandit.dev'
+).origin;
 
 /**
  * What you're looking for, shown underneath the introduction,

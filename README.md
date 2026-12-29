@@ -17,8 +17,8 @@ diagram controls, local time, résumé analytics and the contact form.
 - **Custom CSS** with CSS variables, no UI or animation libraries
 - **Newsreader**, **Geist** and **Geist Mono**, self-hosted through `next/font`
 - **EmailJS** (server-side via REST) + **Cloudflare Turnstile** — contact form + anti-spam
-- **Vercel Analytics**
-- Deployed on **Vercel**
+- **AWS Amplify Gen 3** with the Next.js adapter
+- **Vercel Analytics** only on Vercel deployments
 
 ## Getting started
 
@@ -41,6 +41,7 @@ back to honeypot-only spam protection.
 | --- | --- |
 | `npm run dev` | Start the dev server |
 | `npm run build` | Production build |
+| `npm run build:amplify` | Build the Next.js app and package it into `.amplify/` |
 | `npm run start` | Serve the production build |
 | `npm run lint` | Lint with ESLint |
 | `npm run portrait` | Rebuild the hero portrait assets in `public/portrait/` from `public/yash-photo.jpg` |
@@ -79,7 +80,26 @@ typography live in `app/globals.css`.
 - **Availability** — Set `AVAILABILITY` in `lib/site.ts` to show a line below
   the introduction.
 
-## Deploy
+## Deploy on AWS Amplify
 
-Deploys on [Vercel](https://vercel.com). Add the same environment variables from
-`.env.example` in the Vercel project settings before the first production build.
+Use [Amplify Gen 3](https://docs.aws.amazon.com/amplify/latest/userguide/getting-started-next.html)
+with the GitHub repository `YashPandit09/portfolio`, production branch `main` and
+the repository root as the app directory. The server runtime handles
+`POST /api/contact`. No database or authentication backend is required.
+
+`amplify.jsonc` selects the locked Next.js adapter and the `.amplify` output
+directory. To reproduce the build locally, use Node.js 22 or 24 and run
+`npm ci --include=dev` followed by `npm run build:amplify`.
+
+- **Contact** — Add the EmailJS variables from `.env.example` to the production
+  environment. Store `EMAILJS_PRIVATE_KEY` as a secret. Until configured, visitors
+  get a direct email link.
+- **Turnstile** — Allow the deployed hostname in Cloudflare and set both keys
+  together. Store `TURNSTILE_SECRET_KEY` as a secret. A single key disables the
+  form to avoid accepting unverified submissions.
+- **Links** — Set `SITE_URL` to the final HTTPS origin when using a custom domain
+  or if `AMPLIFY_APP_URL` is unavailable. Rebuild after changing any variables.
+
+Keep `.env.local`, the build output and local Amplify state out of Git. Check
+the home page, project links, résumé download, sitemap and contact section
+after deployment.
