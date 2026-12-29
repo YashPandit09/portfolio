@@ -14,10 +14,10 @@ import { CheckIcon, CloseIcon } from './Icons';
 export type EggId =
   | 'portrait-flip'
   | 'diagram-inspector'
-  | 'monogram-tap'
-  | 'konami-code'
   | 'time-check'
-  | 'console-secret';
+  | 'thane-hello'
+  | 'grid-view'
+  | 'footer-rocket';
 
 export interface EggDef {
   id: EggId;
@@ -30,55 +30,43 @@ export const EASTER_EGGS: EggDef[] = [
   {
     id: 'portrait-flip',
     title: 'The other side',
-    clue: 'Linger on the portrait — or turn it over.',
-    note: 'You found the campus polaroid tucked behind the hero frame.',
+    clue: 'Hold your mouse on my photo for a second — or just give it a tap.',
+    note: 'You found the campus photo hiding behind the hero frame.',
   },
   {
     id: 'diagram-inspector',
     title: 'Blueprints',
-    clue: 'Peek behind a project’s cover.',
+    clue: 'See that little diagram button on a project card? Click it.',
     note: 'Every featured project flips open into its system diagram.',
-  },
-  {
-    id: 'monogram-tap',
-    title: 'Five dots',
-    clue: 'The green dot in the corner likes attention.',
-    note: 'Five quick clicks on the YP. monogram woke it up.',
-  },
-  {
-    id: 'konami-code',
-    title: 'Drafting table',
-    clue: 'Old-school players know the sequence.',
-    note: 'Blueprint grid unlocked. Toggle it anytime below.',
   },
   {
     id: 'time-check',
     title: 'IST check-in',
-    clue: 'Ask what Yash is probably doing right now.',
-    note: 'Checked the live Thane clock in the contact section.',
+    clue: 'Click the clock in Get in touch to see what I’m probably up to.',
+    note: 'Checked the live Thane time in the contact section.',
   },
   {
-    id: 'console-secret',
-    title: 'Under the hood',
-    clue: 'Some notes live in the developer console.',
-    note: 'Opened DevTools and ran yash.unlock().',
+    id: 'thane-hello',
+    title: 'Postcard from Thane',
+    clue: 'Click my city under the hero buttons for a quick note.',
+    note: '19.2°N, 72.9°E — Chai-powered corner of Maharashtra.',
+  },
+  {
+    id: 'grid-view',
+    title: 'Drafting paper',
+    clue: 'Try clicking the green italic part of my name.',
+    note: 'Drafting grid unlocked — click my name or toggle below anytime.',
+  },
+  {
+    id: 'footer-rocket',
+    title: 'Express lane',
+    clue: 'Scroll all the way down and take the ride back up.',
+    note: 'Caught the express lift straight back to the top.',
   },
 ];
 
-const STORAGE_KEY = 'yp-easter-eggs-v1';
+const STORAGE_KEY = 'yp-easter-eggs-v2';
 const BLUEPRINT_KEY = 'yp-blueprint-mode-v1';
-const KONAMI = [
-  'ArrowUp',
-  'ArrowUp',
-  'ArrowDown',
-  'ArrowDown',
-  'ArrowLeft',
-  'ArrowRight',
-  'ArrowLeft',
-  'ArrowRight',
-  'b',
-  'a',
-];
 
 interface EasterEggContextValue {
   found: EggId[];
@@ -136,7 +124,7 @@ export function EasterEggProvider({ children }: { children: ReactNode }) {
     if (stored.length || savedBlueprint) {
       queueMicrotask(() => {
         if (stored.length) setFound(stored);
-        if (savedBlueprint && stored.includes('konami-code')) setBlueprint(true);
+        if (savedBlueprint && stored.includes('grid-view')) setBlueprint(true);
       });
     }
   }, []);
@@ -162,7 +150,6 @@ export function EasterEggProvider({ children }: { children: ReactNode }) {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     } catch {}
-    if (id === 'konami-code') setBlueprint(true);
     clearTimeout(toastTimer.current);
     setToast(def);
     toastTimer.current = setTimeout(() => setToast(null), 4200);
@@ -180,31 +167,8 @@ export function EasterEggProvider({ children }: { children: ReactNode }) {
   }, [dismissToast]);
 
   const toggleBlueprint = useCallback(() => {
-    if (!foundRef.current.includes('konami-code')) return;
     setBlueprint((prev) => !prev);
   }, []);
-
-  // Global Konami code listener (ignores inputs/textareas so typing stays unaffected).
-  useEffect(() => {
-    let idx = 0;
-    const onKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target && /INPUT|TEXTAREA|SELECT/.test(target.tagName)) return;
-      const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-      const expected = KONAMI[idx];
-      if (key === expected) {
-        idx += 1;
-        if (idx === KONAMI.length) {
-          idx = 0;
-          unlock('konami-code');
-        }
-      } else {
-        idx = key === KONAMI[0] ? 1 : 0;
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [unlock]);
 
   useEffect(() => () => clearTimeout(toastTimer.current), []);
 
@@ -249,6 +213,15 @@ export function FooterEggButton() {
   );
 }
 
+export function BackToTopLink({ className, children }: { className?: string; children: ReactNode }) {
+  const { unlock } = useEasterEggs();
+  return (
+    <a href="#main" className={className} onClick={() => unlock('footer-rocket')}>
+      {children}
+    </a>
+  );
+}
+
 function EasterEggTracker() {
   const {
     found,
@@ -290,7 +263,7 @@ function EasterEggTracker() {
   const count = found.length;
   const complete = count === total;
   const pct = Math.round((count / total) * 100);
-  const konamiUnlocked = found.includes('konami-code');
+  const gridUnlocked = found.includes('grid-view');
 
   return (
     <div className="egg-dock">
@@ -344,7 +317,7 @@ function EasterEggTracker() {
                     {unlocked ? <CheckIcon size={13} /> : String(i + 1).padStart(2, '0')}
                   </span>
                   <div>
-                    <p className="egg-item-title">{unlocked ? egg.title : 'Hidden secret'}</p>
+                    <p className="egg-item-title">{unlocked ? egg.title : `Secret ${String(i + 1).padStart(2, '0')}`}</p>
                     <p className="egg-item-desc">{unlocked ? egg.note : egg.clue}</p>
                   </div>
                 </li>
@@ -352,10 +325,10 @@ function EasterEggTracker() {
             })}
           </ul>
           <div className="egg-panel-foot">
-            {konamiUnlocked ? (
+            {gridUnlocked ? (
               <button type="button" className="egg-toggle" onClick={toggleBlueprint} aria-pressed={blueprint}>
                 <span className="egg-toggle-dot" aria-hidden="true" />
-                Blueprint grid: {blueprint ? 'On' : 'Off'}
+                Drafting grid: {blueprint ? 'On' : 'Off'}
               </button>
             ) : (
               <span className="egg-foot-hint">Progress saves in this browser</span>

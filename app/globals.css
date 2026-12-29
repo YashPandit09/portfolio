@@ -481,26 +481,31 @@ a:hover > .icon-w { transform: translateX(-3px); }
   .hero-actions .btn { min-height: 2.95rem; padding-inline: clamp(.75rem, 4vw, 1.4rem); font-size: .925rem; gap: .55rem; }
   .hero-details { margin-top: 1.2rem; gap: .95rem; }
   .hero-location { font-size: .825rem; }
-  .hero-location::before { margin-right: .5rem; }
+  .hero-location-wrap::before { margin-right: .35rem; }
   .portrait { width: min(51vw, 14.5rem); margin: 0 auto; grid-row: 1; }
 }
 @media (max-width: 355px) {
   .hero-actions .btn { font-size: .85rem; padding-inline: .7rem; gap: .35rem; }
 }
 
-/* Easter eggs & blueprint mode */
+/* Easter eggs & drafting grid */
 html[data-blueprint] body {
   background-image:
     linear-gradient(var(--grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 24px 24px;
 }
-.nav-name svg circle { transform-box: fill-box; transform-origin: center; transition: transform .22s var(--ease), fill .22s ease; }
-.nav-name.is-tapping svg circle { transform: scale(1.42); fill: var(--accent); }
-.nav-name[data-taps="2"] svg circle { transform: scale(1.55); }
-.nav-name[data-taps="3"] svg circle { transform: scale(1.68); }
-.nav-name[data-taps="4"] svg circle { transform: scale(1.85); }
-.nav-name[data-taps="5"] svg circle { transform: scale(2.1); fill: var(--ok); }
+.hero-name-egg {
+  font: inherit; letter-spacing: inherit; line-height: inherit; color: inherit;
+  display: inline; padding: 0; border-radius: .2rem;
+}
+.hero-name-egg em { transition: opacity .18s ease; }
+.hero-name-egg:hover em { opacity: .8; }
+.hero-location-wrap { display: flex; align-items: center; }
+.hero-location-wrap::before { content: ''; display: block; width: 1px; height: 1.1rem; background: var(--line-strong); margin-right: .6rem; }
+.hero-location-btn { padding: .22rem .42rem; border-radius: .35rem; transition: color .18s, background-color .18s; }
+.hero-location-btn::before { display: none; }
+.hero-location-btn:hover { color: var(--accent); background: #205a490d; }
 .time-btn {
   color: inherit; font: inherit; padding: .2rem .35rem; margin-right: -.35rem; border-radius: .35rem;
   transition: color .18s, background-color .18s;
@@ -541,8 +546,8 @@ html[data-blueprint] body {
 .egg-toast-note { margin-top: .18rem; font-size: .835rem; line-height: 1.45; color: var(--text-2); }
 .egg-toast-link { margin-top: .55rem; font: 500 .78rem/1 var(--font-mono); color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .egg-panel {
-  width: min(21.5rem, calc(100vw - 2rem)); max-height: min(82vh, 40rem); overflow: auto;
-  padding: 1rem 1.05rem; border-radius: 1rem; background: var(--bg-raised);
+  width: min(21.5rem, calc(100vw - 2rem)); max-height: min(86vh, 46rem); overflow: auto;
+  padding: .95rem 1rem; border-radius: 1rem; background: var(--bg-raised);
   border: 1px solid var(--line-strong);
   box-shadow: 0 6px 14px #182d2614, 0 24px 48px -18px #182d2638;
   animation: egg-in .24s var(--ease) both;
@@ -551,12 +556,12 @@ html[data-blueprint] body {
 .egg-panel-kicker { font: 500 .7rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
 .egg-panel-title { margin-top: .28rem; font-family: var(--font-display); font-size: 1.45rem; font-weight: 470; letter-spacing: -.03em; }
 .egg-panel-close { width: 2rem; height: 2rem; margin: -.25rem -.35rem 0 0; }
-.egg-progress { height: 4px; border-radius: 99px; background: #e6ebe6; overflow: hidden; margin: .85rem 0 .9rem; }
+.egg-progress { height: 4px; border-radius: 99px; background: #e6ebe6; overflow: hidden; margin: .7rem 0 .75rem; }
 .egg-progress span { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width .35s var(--ease); }
-.egg-list { display: grid; gap: .55rem; }
+.egg-list { display: grid; gap: .42rem; }
 .egg-list li {
-  display: grid; grid-template-columns: 1.65rem minmax(0, 1fr); gap: .65rem; align-items: start;
-  padding: .55rem .6rem; border-radius: .65rem; background: #f6f6f0; border: 1px solid #e6e8e0;
+  display: grid; grid-template-columns: 1.65rem minmax(0, 1fr); gap: .6rem; align-items: start;
+  padding: .46rem .58rem; border-radius: .65rem; background: #f6f6f0; border: 1px solid #e6e8e0;
 }
 .egg-list li.is-unlocked { background: #edf4ef; border-color: #c9ddd1; }
 .egg-badge {

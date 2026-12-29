@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { SITE } from '@/lib/site';
 import ResumeLink from './ResumeLink';
-import { useEasterEggs } from './EasterEggs';
 import { DownloadIcon, MenuIcon, CloseIcon, Monogram } from './Icons';
 
 const links = [
@@ -18,34 +17,11 @@ const links = [
 ];
 
 export default function Navbar() {
-  const { unlock } = useEasterEggs();
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState('home');
-  const [dotPulse, setDotPulse] = useState(0);
   const toggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
-  const tapCount = useRef(0);
-  const tapReset = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const isHome = usePathname() === '/';
-
-  useEffect(() => () => clearTimeout(tapReset.current), []);
-
-  const handleMonogramClick = () => {
-    setOpen(false);
-    clearTimeout(tapReset.current);
-    tapCount.current += 1;
-    setDotPulse(tapCount.current);
-    if (tapCount.current >= 5) {
-      tapCount.current = 0;
-      unlock('monogram-tap');
-      tapReset.current = setTimeout(() => setDotPulse(0), 700);
-      return;
-    }
-    tapReset.current = setTimeout(() => {
-      tapCount.current = 0;
-      setDotPulse(0);
-    }, 1800);
-  };
 
   useEffect(() => {
     if (!isHome) return;
@@ -95,13 +71,7 @@ export default function Navbar() {
   return (
     <header className="nav" ref={header}>
       <div className="container nav-inner">
-        <Link
-          className={`nav-name${dotPulse > 0 ? ' is-tapping' : ''}`}
-          data-taps={dotPulse}
-          href={isHome ? '#home' : '/'}
-          aria-label={SITE.name + ' home'}
-          onClick={handleMonogramClick}
-        >
+        <Link className="nav-name" href={isHome ? '#home' : '/'} aria-label={SITE.name + ' home'} onClick={() => setOpen(false)}>
           <Monogram />
         </Link>
         <div className="nav-actions">

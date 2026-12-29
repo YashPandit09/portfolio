@@ -1,14 +1,41 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import { AVAILABILITY, SITE } from '@/lib/site';
 import Portrait from './Portrait';
 import DotGrid from './reactbits/DotGrid';
 import Magnet from './reactbits/Magnet';
 import WarmTooltip, { WarmTooltipGroup } from './reactbits/WarmTooltip';
+import { useEasterEggs } from './EasterEggs';
 import { ArrowDownIcon, ArrowUpRightIcon, GitHubIcon, LinkedInIcon, LocationIcon, MailIcon } from './Icons';
 
+const THANE_NOTES = [
+  '19.2°N, 72.9°E · GMT+5:30',
+  'Chai nearby, rain expected',
+  'Just north of Mumbai',
+];
+
 export default function Hero() {
+  const { unlock, toggleBlueprint, blueprint } = useEasterEggs();
   const [first, ...rest] = SITE.name.split(' ');
+  const [noteIdx, setNoteIdx] = useState<number | null>(null);
+  const noteTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => () => clearTimeout(noteTimer.current), []);
+
+  const handleNameClick = () => {
+    toggleBlueprint();
+    unlock('grid-view');
+  };
+
+  const handleLocationClick = () => {
+    const next = noteIdx === null ? 0 : (noteIdx + 1) % THANE_NOTES.length;
+    setNoteIdx(next);
+    unlock('thane-hello');
+    clearTimeout(noteTimer.current);
+    noteTimer.current = setTimeout(() => setNoteIdx(null), 3500);
+  };
+
   return (
     <section id="home" className="hero" aria-labelledby="hero-title">
       <div className="hero-dot-grid" aria-hidden="true">
@@ -34,7 +61,18 @@ export default function Hero() {
       <div className="container hero-grid">
         <div className="hero-copy">
           <p className="hero-role">AI Engineer &amp; Full-Stack Developer</p>
-          <h1 id="hero-title" aria-label={SITE.name}>{first} <em>{rest.join(' ')}</em></h1>
+          <h1 id="hero-title" aria-label={SITE.name}>
+            {first}{' '}
+            <button
+              type="button"
+              className="hero-name-egg"
+              onClick={handleNameClick}
+              aria-pressed={blueprint}
+              aria-label={rest.join(' ') + ' — toggle drafting grid'}
+            >
+              <em>{rest.join(' ')}</em>
+            </button>
+          </h1>
           <p className="hero-sub">
             I study AI at Universal AI University and build tools to compare products, forecast rice yields and check financial news.
           </p>
@@ -63,7 +101,17 @@ export default function Hero() {
                 </Magnet>
               </div>
             </WarmTooltipGroup>
-            <span className="hero-location"><LocationIcon size={16} /> Thane, India</span>
+            <span className="hero-location-wrap">
+              <button
+                type="button"
+                className="hero-location hero-location-btn"
+                onClick={handleLocationClick}
+                aria-label="Thane, India — click for a quick note"
+              >
+                <LocationIcon size={16} />
+                <span>{noteIdx === null ? 'Thane, India' : THANE_NOTES[noteIdx]}</span>
+              </button>
+            </span>
           </div>
         </div>
         <Portrait />
