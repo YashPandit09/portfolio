@@ -46,7 +46,7 @@ function CopyEmail() {
   );
 }
 
-export default function Contact() {
+export default function Contact({ formEnabled }: { formEnabled: boolean }) {
   const [status, setStatus] = useState<Status>('idle');
   const [errorMsg, setErrorMsg] = useState('');
   const [started, setStarted] = useState(false);
@@ -125,56 +125,64 @@ export default function Contact() {
             <li><ResumeLink location="contact" className="text-link">Resume <DownloadIcon /></ResumeLink></li>
           </ul>
         </div>
-        <form
-          className="form"
-          onSubmit={handleSubmit}
-          onFocus={() => setStarted(true)}
-          onChange={() => { if (status !== 'sending') setStatus('idle'); }}
-        >
-          <div className="field">
-            <label htmlFor="name">Name</label>
-            <input type="text" id="name" name="name" required autoComplete="name" placeholder="Your name" />
+        {!formEnabled ? (
+          <div>
+            <a className="btn btn-solid" href={`mailto:${SITE.email}`}>
+              Email me <ArrowUpRightIcon size={18} />
+            </a>
           </div>
-          <div className="field">
-            <label htmlFor="email">Email</label>
-            <input type="email" id="email" name="email" required autoComplete="email" placeholder="you@example.com" />
-          </div>
-          <div className="field field-message">
-            <label htmlFor="message">Message</label>
-            <textarea id="message" name="message" required placeholder="What would you like to discuss?" />
-          </div>
-          <input type="text" name="company" className="honeypot" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-          {siteKey && started && (
-            <div className="verification">
-              <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
-                onReady={mountWidget} onError={() => { setScriptFailed(true); setUnavailable(true); }} />
-              <div ref={container} hidden={unavailable} />
-              {unavailable && (
-                <p className="form-status" role="status">
-                  Verification is unavailable. <a href={`mailto:${SITE.email}`}>Email me directly</a>
-                  {!scriptFailed && (
-                    <button type="button" className="retry" onClick={() => {
-                      setUnavailable(false);
-                      setStatus('idle');
-                      if (widget.current) window.turnstile?.reset(widget.current);
-                    }}>Try again</button>
-                  )}
+        ) : (
+          <form
+            className="form"
+            onSubmit={handleSubmit}
+            onFocus={() => setStarted(true)}
+            onChange={() => { if (status !== 'sending') setStatus('idle'); }}
+          >
+            <div className="field">
+              <label htmlFor="name">Name</label>
+              <input type="text" id="name" name="name" required autoComplete="name" placeholder="Your name" />
+            </div>
+            <div className="field">
+              <label htmlFor="email">Email</label>
+              <input type="email" id="email" name="email" required autoComplete="email" placeholder="you@example.com" />
+            </div>
+            <div className="field field-message">
+              <label htmlFor="message">Message</label>
+              <textarea id="message" name="message" required placeholder="What would you like to discuss?" />
+            </div>
+            <input type="text" name="company" className="honeypot" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+            {siteKey && started && (
+              <div className="verification">
+                <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+                  onReady={mountWidget} onError={() => { setScriptFailed(true); setUnavailable(true); }} />
+                <div ref={container} hidden={unavailable} />
+                {unavailable && (
+                  <p className="form-status" role="status">
+                    Verification is unavailable. <a href={`mailto:${SITE.email}`}>Email me directly</a>
+                    {!scriptFailed && (
+                      <button type="button" className="retry" onClick={() => {
+                        setUnavailable(false);
+                        setStatus('idle');
+                        if (widget.current) window.turnstile?.reset(widget.current);
+                      }}>Try again</button>
+                    )}
+                  </p>
+                )}
+              </div>
+            )}
+            <div className="form-footer">
+              <button type="submit" className="btn btn-solid" disabled={status === 'sending' || unavailable}>
+                {status === 'sending' ? 'Sending…' : 'Send message'} <ArrowUpRightIcon size={18} />
+              </button>
+              {status === 'success' && <p className="form-status" role="status">Message sent. Thanks for reaching out!</p>}
+              {status === 'error' && !unavailable && (
+                <p className="form-status is-error" role="alert">
+                  {errorMsg} <a href={`mailto:${SITE.email}`}>Email me directly</a>
                 </p>
               )}
             </div>
-          )}
-          <div className="form-footer">
-            <button type="submit" className="btn btn-solid" disabled={status === 'sending' || unavailable}>
-              {status === 'sending' ? 'Sending…' : 'Send message'} <ArrowUpRightIcon size={18} />
-            </button>
-            {status === 'success' && <p className="form-status" role="status">Message sent. Thanks for reaching out!</p>}
-            {status === 'error' && !unavailable && (
-              <p className="form-status is-error" role="alert">
-                {errorMsg} <a href={`mailto:${SITE.email}`}>Email me directly</a>
-              </p>
-            )}
-          </div>
-        </form>
+          </form>
+        )}
       </div>
     </Block>
   );

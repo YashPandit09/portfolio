@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { canSendMail } from '@/lib/contact-config';
 
 interface ContactBody {
   name?: string;
@@ -56,6 +57,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 });
   }
 
+  if (!canSendMail()) {
+    return NextResponse.json({ error: 'Please email me directly.' }, { status: 503 });
+  }
+
   // Cloudflare Turnstile — only enforced when a secret key is configured.
   if (process.env.TURNSTILE_SECRET_KEY) {
     if (!body.token) {
@@ -74,11 +79,6 @@ export async function POST(req: Request) {
   const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
   const privateKey = process.env.EMAILJS_PRIVATE_KEY;
 
-  if (!serviceId || !templateId || !publicKey || !privateKey) {
-    console.error('Contact form: EmailJS env vars are not fully configured.');
-    return NextResponse.json({ error: 'Email service is not configured.' }, { status: 500 });
-  }
-
   const emailRes = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -92,8 +92,7 @@ export async function POST(req: Request) {
   });
 
   if (!emailRes.ok) {
-    const detail = await emailRes.text();
-    console.error('Contact form: EmailJS send failed', emailRes.status, detail);
+    console.error('Contact form: EmailJS send failed', emailRes.status);
     return NextResponse.json({ error: 'Failed to send message. Please email me directly.' }, { status: 502 });
   }
 

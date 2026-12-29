@@ -11,6 +11,7 @@ import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import { ArrowUpRightIcon, DownloadIcon } from '@/components/Icons';
 import ResumeLink from '@/components/ResumeLink';
+import { canSendMail } from '@/lib/contact-config';
 
 export default function Home() {
   return (
@@ -43,7 +44,7 @@ export default function Home() {
         <Block id="achievements" title="Achievements">
           <EntryList items={achievements} />
         </Block>
-        <Contact />
+        <Contact formEnabled={canSendMail()} />
       </main>
       <Footer />
     </>
