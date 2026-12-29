@@ -11,17 +11,20 @@
     "build:amplify": "adapter-nextjs build"
   },
   "dependencies": {
+    "@fontsource/caveat": "6.0.1",
     "@vercel/analytics": "^2.0.1",
     "motion": "^15.0.3",
     "next": "16.5.3",
     "react": "19.2.9",
-    "react-dom": "19.2.9"
+    "react-dom": "19.2.9",
+    "three": "0.188.0"
   },
   "devDependencies": {
     "@aws-amplifygen3/adapter-nextjs": "1.1.1",
     "@types/node": "^26.0.0",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
+    "@types/three": "0.188.0",
     "eslint": "^9",
     "eslint-config-next": "16.5.3",
     "typescript": "^6.0.3"
