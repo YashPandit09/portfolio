@@ -147,7 +147,7 @@ a:hover > .icon-w { transform: translateX(-3px); }
 }
 .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 65%; border-radius: .35rem; }
 .portrait-back { display: flex; flex-direction: column; gap: .42rem; padding-bottom: .45rem; }
-.portrait-back img { flex: 1; min-height: 0; object-position: center 35%; }
+.portrait-back img { flex: 1; min-height: 0; object-position: center top; }
 .portrait-stamp {
   font: 500 .7rem/1 var(--font-mono); letter-spacing: .04em; color: var(--text-3);
   text-align: center; text-transform: lowercase; padding-bottom: .08rem;
@@ -488,19 +488,32 @@ a:hover > .icon-w { transform: translateX(-3px); }
   .hero-actions .btn { font-size: .85rem; padding-inline: .7rem; gap: .35rem; }
 }
 
-/* Easter eggs & drafting grid */
-html[data-blueprint] body {
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
+/* Personal easter eggs */
+.hero-title-wrap { position: relative; }
 .hero-name-egg {
   font: inherit; letter-spacing: inherit; line-height: inherit; color: inherit;
-  display: inline; padding: 0; border-radius: .2rem;
+  text-align: inherit; display: inline; padding: 0; border-radius: .2rem;
 }
+.hero-name-egg:hover em { opacity: .82; }
 .hero-name-egg em { transition: opacity .18s ease; }
-.hero-name-egg:hover em { opacity: .8; }
+.hero-vibes {
+  position: absolute; inset: -1.1rem 0 auto 0; height: 2.2rem;
+  pointer-events: none; z-index: 5;
+}
+.hero-vibe-chip {
+  position: absolute; bottom: 0; display: inline-flex; align-items: center; gap: .28rem;
+  padding: .3rem .6rem; border-radius: 999px;
+  background: var(--bg-raised); border: 1px solid var(--line-strong);
+  box-shadow: 0 3px 10px -4px #182d2626;
+  font: 500 .74rem/1 var(--font-mono); color: var(--text); white-space: nowrap;
+}
+.egg-icon-btn {
+  display: grid; place-items: center; width: 2.35rem; height: 2.35rem; border-radius: .55rem;
+  color: var(--text-3); border: 1px solid transparent; opacity: .72;
+  transition: color .18s, background-color .18s, border-color .18s, opacity .18s, transform .18s var(--ease);
+}
+.egg-icon-btn:hover { color: var(--accent); background: #205a490d; opacity: 1; transform: translateY(-1px); }
+.egg-icon-btn.is-unlocked { color: var(--accent); opacity: 1; border-color: #c9ddd1; background: #edf4ef; }
 .hero-location-wrap { display: flex; align-items: center; }
 .hero-location-wrap::before { content: ''; display: block; width: 1px; height: 1.1rem; background: var(--line-strong); margin-right: .6rem; }
 .hero-location-btn { padding: .22rem .42rem; border-radius: .35rem; transition: color .18s, background-color .18s; }
@@ -576,12 +589,6 @@ html[data-blueprint] body {
   margin-top: .9rem; padding-top: .75rem; border-top: 1px solid var(--line);
 }
 .egg-foot-hint { font-size: .75rem; color: var(--text-3); }
-.egg-toggle {
-  display: inline-flex; align-items: center; gap: .4rem; font: 500 .76rem/1 var(--font-mono);
-  color: var(--text-2); padding: .35rem .55rem; border-radius: .45rem; border: 1px solid var(--line-strong);
-}
-.egg-toggle[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: #edf4ef; }
-.egg-toggle-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .egg-reset { font: 500 .75rem/1 var(--font-mono); color: var(--text-3); padding: .35rem .45rem; border-radius: .35rem; }
 .egg-reset:hover { color: var(--text); background: #182d260a; }
 @keyframes egg-in { from { opacity: 0; translate: 0 8px; } }

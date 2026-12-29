@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { motion } from 'motion/react';
 import { AVAILABILITY, SITE } from '@/lib/site';
 import Portrait from './Portrait';
 import DotGrid from './reactbits/DotGrid';
@@ -10,28 +11,43 @@ import { useEasterEggs } from './EasterEggs';
 import { ArrowDownIcon, ArrowUpRightIcon, GitHubIcon, LinkedInIcon, LocationIcon, MailIcon } from './Icons';
 
 const THANE_NOTES = [
-  '19.2°N, 72.9°E · GMT+5:30',
-  'Chai nearby, rain expected',
-  'Just north of Mumbai',
+  'City of Lakes · 19.2°N, 72.9°E',
+  'Home base, Maharashtra',
+];
+
+const VIBE_CHIPS = [
+  { icon: '🏍️', label: 'Bikes', x: '6%', d: 0, r: -8 },
+  { icon: '🚙', label: 'Cars', x: '23%', d: 0.05, r: 6 },
+  { icon: '🏋️', label: 'Gym', x: '40%', d: 0.1, r: -5 },
+  { icon: '🎧', label: 'KR$NA', x: '58%', d: 0.04, r: 7 },
+  { icon: '📈', label: 'Stocks', x: '77%', d: 0.09, r: -6 },
+  { icon: '🎮', label: 'Gaming', x: '94%', d: 0.13, r: 8 },
 ];
 
 export default function Hero() {
-  const { unlock, toggleBlueprint, blueprint } = useEasterEggs();
+  const { unlock } = useEasterEggs();
   const [first, ...rest] = SITE.name.split(' ');
   const [noteIdx, setNoteIdx] = useState<number | null>(null);
+  const [vibeActive, setVibeActive] = useState(false);
   const noteTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const vibeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
-  useEffect(() => () => clearTimeout(noteTimer.current), []);
+  useEffect(() => () => {
+    clearTimeout(noteTimer.current);
+    clearTimeout(vibeTimer.current);
+  }, []);
 
-  const handleNameClick = () => {
-    toggleBlueprint();
-    unlock('grid-view');
+  const triggerVibes = () => {
+    setVibeActive(true);
+    unlock('name-vibe');
+    clearTimeout(vibeTimer.current);
+    vibeTimer.current = setTimeout(() => setVibeActive(false), 3600);
   };
 
   const handleLocationClick = () => {
     const next = noteIdx === null ? 0 : (noteIdx + 1) % THANE_NOTES.length;
     setNoteIdx(next);
-    unlock('thane-hello');
+    unlock('city-of-lakes');
     clearTimeout(noteTimer.current);
     noteTimer.current = setTimeout(() => setNoteIdx(null), 3500);
   };
@@ -61,18 +77,36 @@ export default function Hero() {
       <div className="container hero-grid">
         <div className="hero-copy">
           <p className="hero-role">AI Engineer &amp; Full-Stack Developer</p>
-          <h1 id="hero-title" aria-label={SITE.name}>
-            {first}{' '}
-            <button
-              type="button"
-              className="hero-name-egg"
-              onClick={handleNameClick}
-              aria-pressed={blueprint}
-              aria-label={rest.join(' ') + ' — toggle drafting grid'}
-            >
-              <em>{rest.join(' ')}</em>
-            </button>
-          </h1>
+          <div className="hero-title-wrap">
+            {vibeActive && (
+              <div className="hero-vibes" aria-hidden="true">
+                {VIBE_CHIPS.map((chip) => (
+                  <motion.span
+                    key={chip.label}
+                    className="hero-vibe-chip"
+                    style={{ left: chip.x }}
+                    initial={{ opacity: 0, y: 16, x: '-50%', scale: 0.85, rotate: chip.r }}
+                    animate={{ opacity: 1, y: -14, x: '-50%', scale: 1, rotate: chip.r }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 22, delay: chip.d }}
+                  >
+                    <span>{chip.icon}</span>
+                    <span>{chip.label}</span>
+                  </motion.span>
+                ))}
+              </div>
+            )}
+            <h1 id="hero-title" aria-label={SITE.name}>
+              <button
+                type="button"
+                className="hero-name-egg"
+                onMouseEnter={triggerVibes}
+                onClick={triggerVibes}
+                aria-label={`${SITE.name} — reveal hobbies`}
+              >
+                {first} <em>{rest.join(' ')}</em>
+              </button>
+            </h1>
+          </div>
           <p className="hero-sub">
             I study AI at Universal AI University and build tools to compare products, forecast rice yields and check financial news.
           </p>
@@ -106,7 +140,7 @@ export default function Hero() {
                 type="button"
                 className="hero-location hero-location-btn"
                 onClick={handleLocationClick}
-                aria-label="Thane, India — click for a quick note"
+                aria-label="Thane, India — click for City of Lakes note"
               >
                 <LocationIcon size={16} />
                 <span>{noteIdx === null ? 'Thane, India' : THANE_NOTES[noteIdx]}</span>

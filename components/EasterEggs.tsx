@@ -13,11 +13,11 @@ import { CheckIcon, CloseIcon } from './Icons';
 
 export type EggId =
   | 'portrait-flip'
-  | 'diagram-inspector'
-  | 'time-check'
-  | 'thane-hello'
-  | 'grid-view'
-  | 'footer-rocket';
+  | 'name-vibe'
+  | 'city-of-lakes'
+  | 'gym-pr'
+  | 'the-garage'
+  | 'time-check';
 
 export interface EggDef {
   id: EggId;
@@ -29,44 +29,43 @@ export interface EggDef {
 export const EASTER_EGGS: EggDef[] = [
   {
     id: 'portrait-flip',
-    title: 'The other side',
-    clue: 'Hold your mouse on my photo for a second — or just give it a tap.',
-    note: 'You found the campus photo hiding behind the hero frame.',
+    title: 'In person',
+    clue: 'Hover on my photo for a second — or give it a tap for the full-body shot.',
+    note: 'Full frame, off the desk.',
   },
   {
-    id: 'diagram-inspector',
-    title: 'Blueprints',
-    clue: 'See that little diagram button on a project card? Click it.',
-    note: 'Every featured project flips open into its system diagram.',
+    id: 'name-vibe',
+    title: 'Things I love',
+    clue: 'Hover over or click my name at the top.',
+    note: 'Bikes, cars, morning gym, road trips, KR$NA, gaming & every Avengers movie.',
+  },
+  {
+    id: 'city-of-lakes',
+    title: 'City of Lakes',
+    clue: 'Click my city right under the hero buttons.',
+    note: 'Thane — the City of Lakes (19.2°N, 72.9°E).',
+  },
+  {
+    id: 'gym-pr',
+    title: 'Morning gym',
+    clue: 'Spot the little dumbbell beside Skills.',
+    note: 'Morning lifter. Flat bench PR: 70 kg (chasing 100 kg) · Lat pulldown / back: 80 kg.',
+  },
+  {
+    id: 'the-garage',
+    title: 'The garage',
+    clue: 'Spot the little motorcycle beside Achievements.',
+    note: 'Childhood dream: auto engineer or journalist. Rides a matte black Suzuki Access 125 (100 km one-way ride!). Dreams of a BMW 1250 GSA & Land Rover Defender 110.',
   },
   {
     id: 'time-check',
-    title: 'IST check-in',
-    clue: 'Click the clock in Get in touch to see what I’m probably up to.',
-    note: 'Checked the live Thane time in the contact section.',
-  },
-  {
-    id: 'thane-hello',
-    title: 'Postcard from Thane',
-    clue: 'Click my city under the hero buttons for a quick note.',
-    note: '19.2°N, 72.9°E — Chai-powered corner of Maharashtra.',
-  },
-  {
-    id: 'grid-view',
-    title: 'Drafting paper',
-    clue: 'Try clicking the green italic part of my name.',
-    note: 'Drafting grid unlocked — click my name or toggle below anytime.',
-  },
-  {
-    id: 'footer-rocket',
-    title: 'Express lane',
-    clue: 'Scroll all the way down and take the ride back up.',
-    note: 'Caught the express lift straight back to the top.',
+    title: 'After hours',
+    clue: 'Click the live clock in Get in touch.',
+    note: '1–1.5 hr night walk calling friends & family with KR$NA playing · Big on SIPs, stocks & investing · Never misses an Avengers release.',
   },
 ];
 
-const STORAGE_KEY = 'yp-easter-eggs-v2';
-const BLUEPRINT_KEY = 'yp-blueprint-mode-v1';
+const STORAGE_KEY = 'yp-easter-eggs-v3';
 
 interface EasterEggContextValue {
   found: EggId[];
@@ -76,8 +75,6 @@ interface EasterEggContextValue {
   reset: () => void;
   panelOpen: boolean;
   setPanelOpen: (open: boolean) => void;
-  blueprint: boolean;
-  toggleBlueprint: () => void;
   toast: EggDef | null;
   dismissToast: () => void;
 }
@@ -106,7 +103,6 @@ export function useEasterEggs() {
 export function EasterEggProvider({ children }: { children: ReactNode }) {
   const [found, setFound] = useState<EggId[]>([]);
   const [panelOpen, setPanelOpen] = useState(false);
-  const [blueprint, setBlueprint] = useState(false);
   const [toast, setToast] = useState<EggDef | null>(null);
   const foundRef = useRef<EggId[]>([]);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -114,61 +110,50 @@ export function EasterEggProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const stored = readStoredEggs();
     foundRef.current = stored;
-    const savedBlueprint = (() => {
-      try {
-        return window.localStorage.getItem(BLUEPRINT_KEY) === '1';
-      } catch {
-        return false;
-      }
-    })();
-    if (stored.length || savedBlueprint) {
-      queueMicrotask(() => {
-        if (stored.length) setFound(stored);
-        if (savedBlueprint && stored.includes('grid-view')) setBlueprint(true);
-      });
+    if (stored.length) {
+      queueMicrotask(() => setFound(stored));
     }
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.toggleAttribute('data-blueprint', blueprint);
     try {
-      window.localStorage.setItem(BLUEPRINT_KEY, blueprint ? '1' : '0');
+      document.documentElement.removeAttribute('data-blueprint');
+      window.localStorage.removeItem('yp-blueprint-mode-v1');
     } catch {}
-  }, [blueprint]);
+  }, []);
 
   const dismissToast = useCallback(() => {
     clearTimeout(toastTimer.current);
     setToast(null);
   }, []);
 
+  const showEggToast = useCallback((def: EggDef) => {
+    clearTimeout(toastTimer.current);
+    setToast(def);
+    toastTimer.current = setTimeout(() => setToast(null), 5500);
+  }, []);
+
   const unlock = useCallback((id: EggId) => {
     const def = EASTER_EGGS.find((e) => e.id === id);
-    if (!def || foundRef.current.includes(id)) return;
+    if (!def) return;
+    if (foundRef.current.includes(id)) {
+      if (id === 'gym-pr' || id === 'the-garage') showEggToast(def);
+      return;
+    }
     const next = [...foundRef.current, id];
     foundRef.current = next;
     setFound(next);
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     } catch {}
-    clearTimeout(toastTimer.current);
-    setToast(def);
-    toastTimer.current = setTimeout(() => setToast(null), 4200);
-  }, []);
+    showEggToast(def);
+  }, [showEggToast]);
 
   const reset = useCallback(() => {
     foundRef.current = [];
     setFound([]);
-    setBlueprint(false);
     dismissToast();
     try {
       window.localStorage.removeItem(STORAGE_KEY);
-      window.localStorage.removeItem(BLUEPRINT_KEY);
     } catch {}
   }, [dismissToast]);
-
-  const toggleBlueprint = useCallback(() => {
-    setBlueprint((prev) => !prev);
-  }, []);
 
   useEffect(() => () => clearTimeout(toastTimer.current), []);
 
@@ -184,8 +169,6 @@ export function EasterEggProvider({ children }: { children: ReactNode }) {
         reset,
         panelOpen,
         setPanelOpen,
-        blueprint,
-        toggleBlueprint,
         toast,
         dismissToast,
       }}
@@ -193,6 +176,44 @@ export function EasterEggProvider({ children }: { children: ReactNode }) {
       {children}
       <EasterEggTracker />
     </EasterEggContext.Provider>
+  );
+}
+
+export function GymEggButton() {
+  const { unlock, isFound } = useEasterEggs();
+  const active = isFound('gym-pr');
+  return (
+    <button
+      type="button"
+      className={`egg-icon-btn${active ? ' is-unlocked' : ''}`}
+      onClick={() => unlock('gym-pr')}
+      aria-label="Gym stats"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11M3 12h3.5M17.5 12H21" />
+      </svg>
+    </button>
+  );
+}
+
+export function GarageEggButton() {
+  const { unlock, isFound } = useEasterEggs();
+  const active = isFound('the-garage');
+  return (
+    <button
+      type="button"
+      className={`egg-icon-btn${active ? ' is-unlocked' : ''}`}
+      onClick={() => unlock('the-garage')}
+      aria-label="The garage"
+    >
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="5.5" cy="17" r="3" />
+        <circle cx="18.5" cy="17" r="3" />
+        <path d="M8.5 17H14l2.5-5.5M14 7h2.5l2 10M9 9h4l2 2.5H11l-2.5 5.5M12.5 7L14 9" />
+      </svg>
+    </button>
   );
 }
 
@@ -208,17 +229,8 @@ export function FooterEggButton() {
       aria-controls="easter-egg-panel"
     >
       <span className="egg-dot" aria-hidden="true" />
-      <span>{found.length}/{total} secrets</span>
+      <span>{found.length}/{total} about me</span>
     </button>
-  );
-}
-
-export function BackToTopLink({ className, children }: { className?: string; children: ReactNode }) {
-  const { unlock } = useEasterEggs();
-  return (
-    <a href="#main" className={className} onClick={() => unlock('footer-rocket')}>
-      {children}
-    </a>
   );
 }
 
@@ -228,8 +240,6 @@ function EasterEggTracker() {
     total,
     panelOpen,
     setPanelOpen,
-    blueprint,
-    toggleBlueprint,
     reset,
     toast,
     dismissToast,
@@ -246,7 +256,7 @@ function EasterEggTracker() {
       if (!target) return;
       if (
         panelRef.current?.contains(target) ||
-        target.closest('.egg-pill, .egg-footer-btn, .egg-toast')
+        target.closest('.egg-pill, .egg-footer-btn, .egg-toast, .egg-icon-btn')
       ) {
         return;
       }
@@ -263,15 +273,14 @@ function EasterEggTracker() {
   const count = found.length;
   const complete = count === total;
   const pct = Math.round((count / total) * 100);
-  const gridUnlocked = found.includes('grid-view');
 
   return (
     <div className="egg-dock">
-      {toast && (
+      {toast && !panelOpen && (
         <div className="egg-toast" role="status" aria-live="polite">
           <div className="egg-toast-head">
             <span className="egg-toast-kicker">
-              <CheckIcon size={13} /> Secret {count}/{total} found
+              <CheckIcon size={13} /> {count}/{total} found
             </span>
             <button type="button" className="egg-close-sm" onClick={dismissToast} aria-label="Dismiss notification">
               <CloseIcon size={14} />
@@ -287,21 +296,21 @@ function EasterEggTracker() {
               setPanelOpen(true);
             }}
           >
-            {complete ? 'View all 6 found' : 'See remaining clues'}
+            {complete ? 'View all 6 cards' : 'See remaining clues'}
           </button>
         </div>
       )}
 
       {panelOpen && (
-        <div id="easter-egg-panel" ref={panelRef} className="egg-panel" role="dialog" aria-label="Secrets tracker">
+        <div id="easter-egg-panel" ref={panelRef} className="egg-panel" role="dialog" aria-label="About me secrets">
           <div className="egg-panel-head">
             <div>
-              <p className="egg-panel-kicker">Field notes</p>
+              <p className="egg-panel-kicker">Beyond the résumé</p>
               <h2 className="egg-panel-title">
-                {complete ? 'All secrets found!' : `${count} of ${total} found`}
+                {complete ? 'You know me now!' : `${count} of ${total} found`}
               </h2>
             </div>
-            <button type="button" className="icon-btn egg-panel-close" onClick={() => setPanelOpen(false)} aria-label="Close secrets panel">
+            <button type="button" className="icon-btn egg-panel-close" onClick={() => setPanelOpen(false)} aria-label="Close panel">
               <CloseIcon size={18} />
             </button>
           </div>
@@ -325,14 +334,7 @@ function EasterEggTracker() {
             })}
           </ul>
           <div className="egg-panel-foot">
-            {gridUnlocked ? (
-              <button type="button" className="egg-toggle" onClick={toggleBlueprint} aria-pressed={blueprint}>
-                <span className="egg-toggle-dot" aria-hidden="true" />
-                Drafting grid: {blueprint ? 'On' : 'Off'}
-              </button>
-            ) : (
-              <span className="egg-foot-hint">Progress saves in this browser</span>
-            )}
+            <span className="egg-foot-hint">Progress saves in this browser</span>
             {count > 0 && (
               <button type="button" className="egg-reset" onClick={reset}>
                 Reset
@@ -352,7 +354,7 @@ function EasterEggTracker() {
         >
           <span className="egg-dot" aria-hidden="true" />
           <span className="egg-pill-count">{count}/{total}</span>
-          <span className="egg-pill-label">{complete ? 'All found' : 'secrets'}</span>
+          <span className="egg-pill-label">{complete ? 'All found' : 'about me'}</span>
         </button>
       )}
     </div>

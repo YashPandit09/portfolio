@@ -69,7 +69,7 @@ export default function Portrait() {
         backContent={
           <div className="portrait-frame portrait-back">
             <Image src="/portrait/campus.jpg" alt="Yash Pandit on campus" width={600} height={700} unoptimized />
-            <span className="portrait-stamp">02 / off the desk</span>
+            <span className="portrait-stamp">in person</span>
           </div>
         }
       >

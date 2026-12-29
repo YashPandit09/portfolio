@@ -18,11 +18,11 @@ const hourFormat = new Intl.DateTimeFormat('en-GB', {
 });
 
 function statusForHour(hour: number): string {
-  if (hour < 6) return 'Probably asleep';
-  if (hour < 10) return 'Starting the day';
+  if (hour < 5) return 'Recharging for morning gym';
+  if (hour < 9) return 'Probably at the gym';
   if (hour < 18) return 'Building or in class';
-  if (hour < 22) return 'Shipping side projects';
-  return 'Late-night debugging';
+  if (hour < 21) return 'Stocks, gaming, or riding';
+  return 'Night walk + KR$NA';
 }
 
 const subscribe = (onChange: () => void) => {
@@ -43,7 +43,7 @@ export default function LocalTime() {
     setPeek(statusForHour(Number.isFinite(hour) ? hour : 12));
     unlock('time-check');
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setPeek(null), 3500);
+    timer.current = setTimeout(() => setPeek(null), 4000);
   };
 
   return (

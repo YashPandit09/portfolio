@@ -11,6 +11,7 @@ import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import { ArrowUpRightIcon, DownloadIcon } from '@/components/Icons';
 import ResumeLink from '@/components/ResumeLink';
+import { GarageEggButton } from '@/components/EasterEggs';
 import { canSendMail } from '@/lib/contact-config';
 
 export default function Home() {
@@ -41,7 +42,7 @@ export default function Home() {
         <Block id="education" title="Education">
           <EntryList items={education} />
         </Block>
-        <Block id="achievements" title="Achievements">
+        <Block id="achievements" title="Achievements" aside={<GarageEggButton />}>
           <EntryList items={achievements} />
         </Block>
         <Contact formEnabled={canSendMail()} />
