@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440">
+  <defs>
+    <g id="leaf">
+      <path d="M0 0Q-3-102 148-127Q165 34 0 0" fill="#257054"/>
+      <path d="M0 0Q-3-102 148-127L12-3Z" fill="#478856"/>
+      <path d="M-24 23 126-103M26-16l3-45m23 20 12-52m16 28 18-39M36-25l54 2M64-49l55 3M89-69l43-1" fill="none" stroke="#b1cc88" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="720" height="440" fill="#c1d3b3"/>
+  <circle cx="360" cy="227" r="183" fill="#f2e0ae"/>
+    <path d="M0 290Q139 168 350 308L720 209V440H0" fill="#749153"/>
+    <path d="M0 230Q313 381 579 268L720 226V440H0" fill="#4e7243"/>
+    <path d="M0 354Q156 315 354 350T720 323V440H0" fill="#305b48"/>
+    <path d="M359 386q-22-90-5-165l15-89" stroke="#254e39" stroke-width="16" fill="none"/>
+    <use href="#leaf" transform="translate(352 246) rotate(37) scale(1.2)"/>
+    <use href="#leaf" transform="translate(346 230) rotate(-5) scale(-1.4 1.4)"/>
+    <use href="#leaf" transform="translate(368 151) rotate(3) scale(.86)"/>
+    <use href="#leaf" transform="translate(354 177) rotate(20) scale(-.69 .69)"/>
+    <path d="M0 422q354-163 720 0v18H0" fill="#805540"/>
+    <path d="M0 444q354-163 720 0" fill="none" stroke="#be9065" stroke-width="25"/>
+    <path d="M112 149v-40h42m405 0h42v40M112 270v40h42m405 0h42v-40" stroke="#fff9e8" stroke-width="5" fill="none"/>
+</svg>

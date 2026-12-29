@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440">
+  <defs>
+    <path id="bird" d="M0 0q12-1 18 8Q25-3 38-4" stroke="#48543b" stroke-width="3" fill="none"/>
+    <g id="tree">
+      <path d="M0 0Q-1-36 0-58" stroke="#50422c" stroke-width="5"/>
+      <ellipse cy="-60" rx="13" ry="34" fill="#22473a"/>
+      <path d="M0-88q-18 24 0 55" fill="#517056"/>
+    </g>
+    <g id="rice">
+      <path d="M0 0Q5-132 52-142Q98-141 109-94M24-94Q25-162 51-186M0-17Q-9-123-38-143M10-53Q77-129 83-124" fill="none" stroke="#254331" stroke-width="5"/>
+      <path d="M44-144q23-24 39 0l-15-4 13 19q-21-2-21-15l-1 21q-14-8-7-19l-20 21 9-20m40 2q31-5 28 23l-15-15 4 20q-17-10-17-28m24 20q21 10 13 39l-12-23-6 8z" fill="#e7aa48"/>
+    </g>
+  </defs>
+  <rect width="720" height="440" fill="#f5dfb2"/>
+  <circle cx="446" cy="130" r="72" fill="#fff6d6"/>
+    <path d="M0 134 89 95l80 36 59-7 70 43 78 9 71-35 75-30 28-24 52-12 48 17 73-25v197H0" fill="#acb497"/>
+    <path d="M0 120q89-13 224 69 66-32 133 1t156-35q130-56 207-50v199H0" fill="#708d72"/>
+    <path d="M0 202Q205 106 354 229Q646 96 720 190V374H0" fill="#365f49"/>
+    <use href="#bird" x="298" y="81"/><use href="#bird" transform="translate(241 57) scale(.62)"/><use href="#bird" transform="translate(348 55) scale(.72)"/>
+    <path d="M0 200q89-28 332 21t388-33v266H0" fill="#c8bd58"/>
+    <path d="M0 265q111-54 353-16t367-21v226H0" fill="#ecc55d"/>
+    <path d="M0 321Q140 262 359 306T720 261V440H0" fill="#83944d"/>
+    <path d="M0 365q118-47 321-16t399-28v119H0" fill="#d4af43"/>
+    <path d="M0 256q111-54 353-16t367-21M0 312Q140 253 359 297T720 252M0 353q118-47 321-16t399-28" fill="none" stroke="#f7df82" stroke-width="5"/>
+    <path d="M720 268Q536 320 348 297T0 319M0 360q118-47 321-16t399-28M0 395q118-47 321-16t399-28" fill="none" stroke="#435f38" stroke-width="6"/>
+    <path d="M454 211h66v-33h-66z" fill="#fff1cc"/><path d="M440 183l34-25h40l18 25z" fill="#a34f31"/><path d="M480 212v-23h12v23" fill="#365139"/>
+    <use href="#tree" x="541" y="220"/><use href="#tree" transform="translate(561 219) scale(.72)"/><use href="#tree" transform="translate(433 219) scale(.58)"/>
+    <path d="M0 362Q225 464 430 391T720 360v80H0" fill="#35583b"/>
+    <use href="#rice" transform="translate(37 456) rotate(11) scale(1.35)"/>
+    <use href="#rice" transform="translate(40 451) rotate(-13) scale(1.6)"/>
+    <use href="#rice" transform="translate(151 454) rotate(14)"/>
+    <use href="#rice" transform="translate(674 463) rotate(-9) scale(-1.15 1.15)"/>
+    <use href="#rice" transform="translate(582 472) rotate(-3) scale(-.75 .75)"/>
+</svg>

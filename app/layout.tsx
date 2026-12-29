@@ -1,7 +1,14 @@
 import './globals.css';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+import { Geist, Geist_Mono, Newsreader } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { SITE, SITE_URL } from '@/lib/site';
+import DiagramObserver from '@/components/DiagramObserver';
+import ConsoleHello from '@/components/ConsoleHello';
+
+const serif = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-newsreader' });
+const sans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' });
+const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -22,29 +29,35 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+// Matches --bg in globals.css.
+export const viewport: Viewport = {
+  themeColor: '#faf9f5',
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: SITE.name,
     url: SITE_URL,
-    jobTitle: 'AI & Full-Stack Developer',
-    alumniOf: { '@type': 'Organization', name: 'Universal AI University' },
+    jobTitle: 'AI Engineer & Full-Stack Developer',
+    affiliation: { '@type': 'CollegeOrUniversity', name: 'Universal AI University' },
     sameAs: [SITE.github, SITE.linkedin],
   };
 
   return (
-    <html lang="en" data-theme="dark">
+    <html lang="en" data-scroll-behavior="smooth" className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
       <head>
-        <meta name="theme-color" content="#0D1117" />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body>
+        <a href="#main" className="skip-link">Skip to content</a>
         {children}
+        <DiagramObserver />
+        <ConsoleHello />
         <Analytics />
       </body>
     </html>

@@ -1,90 +1,33 @@
-'use client';
-import { useState } from 'react';
-import { motion, type Variants } from 'framer-motion';
-import { skillCategories, skillsJson, type SkillCategory } from '@/data/skills';
-import SkillDeck from './SkillDeck';
+import { skillGroups } from '@/data/skills';
+import Block from './Block';
 
-const cardVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i: number) => ({ opacity: 1, y: 0, transition: { delay: i * 0.08, duration: 0.5 } }),
+// The headings and tools are readable without hovering, filtering or opening a menu.
+const icons = {
+  code: <path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18" />,
+  model: <><circle cx="12" cy="5" r="3" /><circle cx="5" cy="18" r="3" /><circle cx="19" cy="18" r="3" /><path d="m10.5 8-4 7m7-7 4 7m-9.5 3h8" /></>,
+  web: <><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M2 9h20M5.5 6.5h.1m3 0h.1M9 9v11" /></>,
+  data: <><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0" /></>,
+  cloud: <path d="M6 19a5 5 0 0 1-1-9.9A7.1 7.1 0 0 1 19 11a4 4 0 0 1 0 8M12 21V11m-4 4 4-4 4 4" />,
+  hardware: <><rect x="5" y="5" width="14" height="14" rx="2" /><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z" /></>,
 };
 
-function SkillCard({ cat, i }: { cat: SkillCategory; i: number }) {
-  const [open, setOpen] = useState(false);
+export default function Skills() {
   return (
-    <motion.div
-      className="skill-card"
-      variants={cardVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: '-50px' }}
-      custom={i}
-      onHoverStart={() => setOpen(true)}
-      onHoverEnd={() => setOpen(false)}
-    >
-      <h3>{cat.title}</h3>
-      <p>{cat.description}</p>
-      {/* Accessible plain list of the skills (the visual deck is aria-hidden). */}
-      <ul className="sr-only">
-        {cat.skills.map((s) => (
-          <li key={s}>{s}</li>
+    <Block id="skills" title="Skills">
+      <ul className="skill-groups">
+        {skillGroups.map(({ title, icon, skills }) => (
+          <li key={title}>
+            <h3>
+              <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+                {icons[icon]}
+              </svg>
+              {title}
+            </h3>
+            <p>{skills.join(', ')}</p>
+          </li>
         ))}
       </ul>
-      <SkillDeck skills={cat.skills} open={open} />
-    </motion.div>
-  );
-}
-
-export default function Skills() {
-  const jsonString = JSON.stringify(skillsJson, null, 2);
-
-  return (
-    <section id="skills">
-      <div className="container">
-        <div className="section-header">
-          <p className="section-label">{'// what I work with'}</p>
-          <h2 className="section-title">Skills & Tech Stack</h2>
-          <p className="section-subtitle">Technologies I use to bring ideas to life — hover a category to deal the deck</p>
-        </div>
-
-        <div className="terminal">
-          <div className="terminal-bar">
-            <span className="terminal-dot red" />
-            <span className="terminal-dot yellow" />
-            <span className="terminal-dot green" />
-            <span className="terminal-title">yash@portfolio ~ </span>
-          </div>
-          <div className="terminal-body">
-            <div>
-              <span className="terminal-prompt">$ </span>
-              <span className="terminal-command">cat skills.json</span>
-            </div>
-            <pre style={{ marginTop: '0.8rem', whiteSpace: 'pre-wrap' }}>
-              {jsonString.split('\n').map((line, i) => {
-                const colored = line
-                  .replace(/"([^"]+)":/g, '<key>"$1"</key>:')
-                  .replace(/: "([^"]+)"/g, ': <val>"$1"</val>');
-                return (
-                  <div key={i} dangerouslySetInnerHTML={{
-                    __html: colored
-                      .replace(/<key>/g, '<span class="terminal-key">')
-                      .replace(/<\/key>/g, '</span>')
-                      .replace(/<val>/g, '<span class="terminal-value">')
-                      .replace(/<\/val>/g, '</span>')
-                      .replace(/[\[\]{}]/g, (m) => `<span class="terminal-bracket">${m}</span>`)
-                  }} />
-                );
-              })}
-            </pre>
-          </div>
-        </div>
-
-        <div className="skills-grid">
-          {skillCategories.map((cat, i) => (
-            <SkillCard key={cat.title} cat={cat} i={i} />
-          ))}
-        </div>
-      </div>
-    </section>
+    </Block>
   );
 }

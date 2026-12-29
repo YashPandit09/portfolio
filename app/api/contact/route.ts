@@ -35,6 +35,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 });
   }
 
+  if (!body || typeof body !== 'object' || Array.isArray(body) ||
+      [body.name, body.email, body.message, body.token, body.company].some(
+        field => field != null && typeof field !== 'string'
+      )) {
+    return NextResponse.json({ error: 'Invalid contact details.' }, { status: 400 });
+  }
+
   // Honeypot — pretend success so bots don't retry.
   if (body.company) return NextResponse.json({ ok: true });
 

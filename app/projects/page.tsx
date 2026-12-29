@@ -1,81 +1,40 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import type { Metadata } from 'next';
 import { projects } from '@/data/projects';
+import { SITE } from '@/lib/site';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import ProjectList from '@/components/ProjectList';
+import { ArrowLeftIcon } from '@/components/Icons';
+
+const title = 'Projects — ' + SITE.name;
+const description = 'Explore my work in applied AI, full-stack development and decentralized energy systems.';
 
 export const metadata: Metadata = {
-  title: 'Projects — Yash Pandit',
-  description:
-    'A full list of projects by Yash Pandit — AI/ML, full-stack web, blockchain, and IoT, from concept to deployment.',
+  title,
+  description,
   alternates: { canonical: '/projects' },
+  openGraph: { title, description, url: '/projects', siteName: SITE.name, type: 'website' },
+  twitter: { card: 'summary_large_image', title, description },
 };
 
 export default function ProjectsPage() {
+  const liveCount = projects.filter(p => p.status === 'Live').length;
   return (
     <>
       <Navbar />
-      <div className="project-detail">
-        <div className="project-detail-hero">
-          <div className="container">
-            <Link href="/#projects" className="back-link">← Back to Home</Link>
-            <h1>All Projects</h1>
-            <p className="tagline">End-to-end solutions across AI/ML, web, blockchain, and IoT.</p>
-          </div>
-        </div>
-
+      <main id="main" className="page">
         <div className="container">
-          <div className="projects-grid">
-            {projects.map((project) => (
-              <div key={project.slug} className="project-card">
-                <div className="project-card-img">
-                  {project.image ? (
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      width={600}
-                      height={300}
-                      style={{ objectFit: 'cover' }}
-                    />
-                  ) : (
-                    <div className="project-card-placeholder">
-                      <span className="placeholder-prompt">{'> '}{project.slug}</span>
-                      <span className="placeholder-title">{project.title}</span>
-                    </div>
-                  )}
-                  <span className="project-card-number">{project.number}</span>
-                </div>
-                <div className="project-card-body">
-                  <h3>{project.title}</h3>
-                  <p className="project-card-tagline">{project.tagline}</p>
-                  <p>{project.description}</p>
-                  <div className="project-stack">
-                    {project.stack.map((t) => (
-                      <span key={t} className="skill-tag">{t}</span>
-                    ))}
-                  </div>
-                  <div className="project-card-links">
-                    {project.demoUrl && (
-                      <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="link-github">
-                        Live Demo ↗
-                      </a>
-                    )}
-                    {project.githubUrl && (
-                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="link-github">
-                        GitHub
-                      </a>
-                    )}
-                    <Link href={`/projects/${project.slug}`} className="link-detail">
-                      Read More →
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <header className="page-head">
+            <Link href="/#projects" className="back-link">
+              <ArrowLeftIcon /> Selected work
+            </Link>
+            <p className="page-kicker">{projects.length} projects · {liveCount} live</p>
+            <h1 className="page-title">All projects<span className="accent-text">.</span></h1>
+          </header>
+          <ProjectList projects={projects} headingLevel="h2" />
         </div>
-      </div>
+      </main>
       <Footer />
     </>
   );

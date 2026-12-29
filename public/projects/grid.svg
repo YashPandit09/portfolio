@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440">
+  <defs>
+    <g id="tower" stroke="#243e40" stroke-width="6" stroke-linejoin="round" fill="none">
+      <path d="M-61 0-25-186l-32-16h39L-37-246h24L0-324l13 78h24l-19 44h39l-32 16L61 0M-50-46l90-56-69-58 49-40-33-46M50-46l-90-56 69-58-49-40 33-46M-61 0l111-46H-50L61 0M-40-102h80m-69-58h58m-41-94h24"/>
+      <path d="M-94-190H94l-69-28h-50zM-73-244H73l-55-25h-36z" fill="#243e40"/>
+      <path d="M-87-190v15m174 0v-15M-64-244v13m128 0v-13" stroke-width="9"/>
+    </g>
+  </defs>
+  <rect width="720" height="440" fill="#eed5ae"/>
+  <circle cx="487" cy="169" r="119" fill="#fff3cc"/>
+    <path fill="#c79369" d="M0 222 53 175 182 247 270 230 342 262 460 200 505 220 645 150 720 158V440H0"/>
+    <path fill="#778878" d="M0 191q163 47 240 92l123-19 106 33q178-74 251-55v198H0"/>
+    <path fill="#386061" d="M0 275Q133 226 377 343T720 286V440H0"/>
+    <path fill="#243e40" d="M0 377q143-59 307-15t413 15v63H0"/>
+    <use href="#tower" transform="translate(242 359)"/>
+    <use href="#tower" transform="translate(558 399) scale(.61)"/>
+    <g fill="none" stroke="#243e40" stroke-width="2.5">
+      <path d="M-40 181Q76 216 178 128Q328 295 519 258Q630 331 759 263M0 83Q175 209 306 128Q466 307 597 258Q686 300 822 231M-20 261Q64 270 155 183Q334 364 505 291Q607 366 726 329M-29 143Q212 286 329 183Q502 368 611 291Q695 337 755 307"/>
+    </g>
+</svg>

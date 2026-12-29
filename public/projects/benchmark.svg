@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440">
+  <defs>
+    <g id="tile">
+      <rect width="61" height="68" rx="4" fill="#663c2e"/>
+      <path d="M3 3h55l-8 9H12L3 3" fill="#af7460"/>
+      <path d="M3 3v62l9-10V12Z" fill="#905744"/>
+      <path d="M58 3v62l-8-10V12Z" fill="#422622"/>
+      <path d="M3 65h55l-8-10H12Z" fill="#351d17"/>
+      <rect x="12" y="12" width="38" height="43" rx="3" fill="#784639"/>
+      <path d="M22 25l9-5 10 5v17l-10 6-9-6z" fill="none" stroke="#55312a" stroke-width="1.5"/>
+    </g>
+    <g id="row"><use href="#tile"/><use href="#tile" x="64"/><use href="#tile" x="128"/></g>
+    <g id="leaf">
+      <path d="M0 0Q30-98 157-58Q105 27 0 0" fill="#34594a"/>
+      <path d="M-12 8Q84-42 150-56M23-9l17-40m8 29 18-40M73-30l22-30M37-14l35 11M67-27l38 8M103-42l26 2" fill="none" stroke="#e1c69c" stroke-width="2"/>
+    </g>
+    <g id="bean">
+      <ellipse rx="33" ry="18" fill="#ba7952" transform="translate(5 8)" opacity=".4"/>
+      <path d="M-36 1Q-21-27 16-17Q45-8 28 7Q-2 33-36 1" fill="#844933"/>
+      <path d="M-28-2Q0-22 25-8M-28 5Q3 19 24 1M-22 2Q7 7 25-3" stroke="#d79360" stroke-width="2" fill="none"/>
+    </g>
+  </defs>
+  <rect width="720" height="440" fill="#ebc9ab"/>
+  <path d="M0 382 720 74v366H0" fill="#dea781" opacity=".48"/>
+  <circle cx="366" cy="225" r="183" fill="#f7dcb9"/>
+  <use href="#leaf" transform="translate(433 262) rotate(-33) scale(1.38)"/>
+  <use href="#leaf" transform="translate(454 272) rotate(4) scale(1.06)"/>
+  <use href="#leaf" transform="translate(261 269) rotate(209) scale(1.02)"/>
+  <use href="#leaf" transform="translate(259 279) rotate(165) scale(.75)"/>
+  <g transform="translate(358 216) rotate(-18) translate(-95 -164)">
+    <rect x="16" y="17" width="195" height="332" rx="5" fill="#7f3925" opacity=".27"/>
+    <rect width="192" height="329" rx="5" fill="#40231d"/>
+    <use href="#row"/>
+    <use href="#row" y="71"/>
+    <use href="#row" y="142"/>
+    <path d="M0 123l34 16 31-11 34 25 32-10 60-16 9 70-210-17" fill="#c18b47"/>
+    <path d="M-6 128l35 26 24-20 43 24 29-9 70-18 5 67H-6" fill="#f1ca86"/>
+    <rect x="-6" y="156" width="204" height="178" rx="3" fill="#fff0ce"/>
+    <path d="M-5 165h204M-5 324h204" stroke="#a77549" stroke-width="2"/>
+    <path d="M9 170v149h175V170" fill="none" stroke="#bd9365"/>
+    <g transform="translate(96 206) scale(.46) rotate(-30)"><use href="#bean"/></g>
+    <text x="96" y="259" font-family="Georgia,serif" font-size="28" text-anchor="middle" fill="#563224">Adler’s Den</text>
+    <path d="M38 285H154M62 298h68" stroke="#b77953" stroke-width="3"/>
+  </g>
+  <use href="#bean" transform="translate(185 345) rotate(30)"/>
+  <use href="#bean" transform="translate(208 383) rotate(-11) scale(.8)"/>
+  <use href="#bean" transform="translate(541 319) rotate(-32)"/>
+</svg>

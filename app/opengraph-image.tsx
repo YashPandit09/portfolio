@@ -1,59 +1,35 @@
 import { ImageResponse } from 'next/og';
-import { SITE } from '@/lib/site';
+import { SITE, SITE_URL } from '@/lib/site';
+import { Monogram } from '@/components/Icons';
 
-export const alt = 'Yash Pandit — AI & Full-Stack Developer';
+export const alt = SITE.title;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
 export default function Image() {
   return new ImageResponse(
-    (
-      <div
-        style={{
-          width: '100%',
-          height: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          background: '#0D1117',
-          backgroundImage:
-            'radial-gradient(circle at 18% 22%, rgba(88,166,255,0.18), transparent 42%), radial-gradient(circle at 85% 78%, rgba(121,192,255,0.22), transparent 45%)',
-          padding: '72px 80px',
-          fontFamily: 'monospace',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', color: '#58A6FF', fontSize: 30 }}>
-          {'> whoami'}
+    <div style={{
+      ...size, display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
+      background: '#faf9f5', color: '#182d26', padding: '72px 80px',
+    }}>
+      <Monogram width={92} />
+      <div style={{ display: 'flex', flexDirection: 'column' }}>
+        <div style={{ display: 'flex', alignItems: 'center', color: '#205a49', fontSize: 30, letterSpacing: 3 }}>
+          <div style={{ display: 'flex', width: 62, height: 3, background: '#205a49', marginRight: 20 }} />
+          AI ENGINEER &amp; FULL-STACK DEVELOPER
         </div>
-
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ display: 'flex', color: '#8b95a7', fontSize: 34, marginBottom: 14 }}>
-            Hi, I&apos;m
-          </div>
-          <div style={{ display: 'flex', color: '#F0F6FC', fontSize: 96, fontWeight: 700, lineHeight: 1 }}>
-            {SITE.name}
-          </div>
-          <div style={{ display: 'flex', color: '#58A6FF', fontSize: 46, marginTop: 20 }}>
-            AI &amp; Full-Stack Developer
-          </div>
-        </div>
-
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            color: '#8b95a7',
-            fontSize: 26,
-            borderTop: '1px solid rgba(255,255,255,0.1)',
-            paddingTop: 28,
-          }}
-        >
-          <div style={{ display: 'flex' }}>B.Tech @ Universal AI University</div>
-          <div style={{ display: 'flex', color: '#79C0FF' }}>{'<YP />'}</div>
+        <div style={{ display: 'flex', fontSize: 152, letterSpacing: -7, lineHeight: 1.1, marginTop: 16 }}>
+          {SITE.name}<span style={{ color: '#205a49' }}>.</span>
         </div>
       </div>
-    ),
-    { ...size }
+      <div style={{
+        display: 'flex', justifyContent: 'space-between', color: '#485650',
+        fontSize: 27, borderTop: '1px solid #dbded5', paddingTop: 28,
+      }}>
+        <div style={{ display: 'flex' }}>B.Tech AI/ML, Universal AI University</div>
+        <div style={{ display: 'flex' }}>{new URL(SITE_URL).hostname}</div>
+      </div>
+    </div>,
+    size
   );
 }
