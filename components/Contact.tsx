@@ -6,6 +6,8 @@ import { SITE } from '@/lib/site';
 import Block from './Block';
 import LocalTime from './LocalTime';
 import ResumeLink from './ResumeLink';
+import FoldSend from './reactbits/FoldSend';
+import WarmTooltip from './reactbits/WarmTooltip';
 import { ArrowUpRightIcon, CheckIcon, CopyIcon, DownloadIcon } from './Icons';
 
 declare global {
@@ -39,10 +41,12 @@ function CopyEmail() {
     setTimeout(() => setNotice(''), 2400);
   };
   return (
-    <button type="button" className="icon-btn copy-btn" onClick={copy} aria-label="Copy email address">
-      {notice === 'Copied' ? <CheckIcon size={17} /> : <CopyIcon size={17} />}
-      <span className="copy-hint" role="status">{notice}</span>
-    </button>
+    <WarmTooltip content={notice || 'Copy email'} surfaceColor="#182d26" inkColor="#fffefa" size="sm" radius={8}>
+      <button type="button" className="icon-btn copy-btn" onClick={copy} aria-label="Copy email address">
+        {notice === 'Copied' ? <CheckIcon size={17} /> : <CopyIcon size={17} />}
+        <span className="sr-only" role="status">{notice}</span>
+      </button>
+    </WarmTooltip>
   );
 }
 
@@ -52,6 +56,7 @@ export default function Contact({ formEnabled }: { formEnabled: boolean }) {
   const [started, setStarted] = useState(false);
   const [scriptFailed, setScriptFailed] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
   const container = useRef<HTMLDivElement>(null);
   const widget = useRef<string | undefined>(undefined);
 
@@ -75,20 +80,27 @@ export default function Contact({ formEnabled }: { formEnabled: boolean }) {
     widget.current = undefined;
   }, []);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
+  const beforeSend = () => {
+    const form = formRef.current;
+    if (!form || !form.reportValidity() || status === 'sending') return false;
     const fields = new FormData(form);
-    if (fields.get('company') || status === 'sending') return;
-    const token = fields.get('cf-turnstile-response');
-    if (siteKey && !token) {
+    if (fields.get('company')) return false;
+    if (siteKey && !fields.get('cf-turnstile-response')) {
       setStarted(true);
       setErrorMsg('Please complete verification before sending.');
       setStatus('error');
-      return;
+      return false;
     }
+    return true;
+  };
 
+  const submitMessage = async () => {
+    const form = formRef.current;
+    if (!form) return;
+    const fields = new FormData(form);
+    const token = fields.get('cf-turnstile-response');
     setStatus('sending');
+    setErrorMsg('');
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -103,8 +115,10 @@ export default function Contact({ formEnabled }: { formEnabled: boolean }) {
       form.reset();
       setStatus('success');
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : 'Your message could not be sent.');
+      const message = err instanceof Error ? err.message : 'Your message could not be sent.';
+      setErrorMsg(message);
       setStatus('error');
+      throw err;
     } finally {
       if (widget.current) window.turnstile?.reset(widget.current);
     }
@@ -133,8 +147,12 @@ export default function Contact({ formEnabled }: { formEnabled: boolean }) {
           </div>
         ) : (
           <form
+            ref={formRef}
             className="form"
-            onSubmit={handleSubmit}
+            onSubmit={(e) => {
+              e.preventDefault();
+              formRef.current?.querySelector<HTMLButtonElement>('.fold-send')?.click();
+            }}
             onFocus={() => setStarted(true)}
             onChange={() => { if (status !== 'sending') setStatus('idle'); }}
           >
@@ -171,9 +189,23 @@ export default function Contact({ formEnabled }: { formEnabled: boolean }) {
               </div>
             )}
             <div className="form-footer">
-              <button type="submit" className="btn btn-solid" disabled={status === 'sending' || unavailable}>
-                {status === 'sending' ? 'Sending…' : 'Send message'} <ArrowUpRightIcon size={18} />
-              </button>
+              <FoldSend
+                beforeSend={beforeSend}
+                onSend={submitMessage}
+                label="Send message"
+                pendingLabel="Sending…"
+                successLabel="Sent"
+                retryLabel="Try again"
+                background="#205a49"
+                color="#fffefa"
+                successColor="#bfe8d2"
+                errorColor="#f5c6c0"
+                width={176}
+                height={50}
+                radius={10}
+                disabled={unavailable}
+                className="form-send"
+              />
               {status === 'success' && <p className="form-status" role="status">Message sent. Thanks for reaching out!</p>}
               {status === 'error' && !unavailable && (
                 <p className="form-status is-error" role="alert">

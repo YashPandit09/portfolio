@@ -5,6 +5,8 @@ import { Analytics } from '@vercel/analytics/next';
 import { SITE, SITE_URL } from '@/lib/site';
 import DiagramObserver from '@/components/DiagramObserver';
 import ConsoleHello from '@/components/ConsoleHello';
+import MotionProvider from '@/components/MotionProvider';
+import Noise from '@/components/reactbits/Noise';
 
 const serif = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-newsreader' });
 const sans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' });
@@ -54,10 +56,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <a href="#main" className="skip-link">Skip to content</a>
-        {children}
-        <DiagramObserver />
-        <ConsoleHello />
+        <MotionProvider>
+          <a href="#main" className="skip-link">Skip to content</a>
+          {children}
+          <DiagramObserver />
+          <ConsoleHello />
+        </MotionProvider>
+        <Noise fixed opacity={0.032} size={1} fps={0} blendMode="multiply" contrast={0.45} zIndex={60} />
         {process.env.VERCEL === '1' && <Analytics />}
       </body>
     </html>
